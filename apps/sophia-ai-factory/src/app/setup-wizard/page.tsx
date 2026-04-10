@@ -12,6 +12,7 @@ export default function SetupWizardPage() {
   const router = useRouter();
   const [step, setStep] = useState(1);
   const [loading, setLoading] = useState(false);
+  const [isDownloaded, setIsDownloaded] = useState(false);
 
   // Form State
   const [config, setConfig] = useState({
@@ -103,6 +104,7 @@ export default function SetupWizardPage() {
            a.href = url;
            a.download = '.env.local';
            a.click();
+           setIsDownloaded(true);
         }
       }
     } catch {
@@ -165,6 +167,13 @@ export default function SetupWizardPage() {
                     className="bg-primary hover:bg-primary/90 text-primary-foreground px-6 py-2 rounded-lg font-semibold flex items-center gap-2 transition-colors ml-auto"
                 >
                     Next Step <ArrowRight className="w-4 h-4" />
+                </button>
+            ) : isDownloaded ? (
+                <button
+                    onClick={() => router.push('/')}
+                    className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-3 rounded-lg font-bold flex items-center gap-2 transition-transform hover:scale-105 ml-auto w-full justify-center sm:w-auto"
+                >
+                    Continue to Dashboard <ArrowRight className="w-4 h-4" />
                 </button>
             ) : (
                 <button

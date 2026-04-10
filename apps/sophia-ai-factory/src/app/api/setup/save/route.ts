@@ -101,6 +101,7 @@ export async function POST(request: Request) {
       return NextResponse.json({
         success: false,
         message: "Could not write to file system (likely read-only environment). Please set environment variables manually.",
+        envContent: envContent
       }, { status: 500 });
     }
 
