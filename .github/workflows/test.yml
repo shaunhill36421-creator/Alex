@@ -1,0 +1,73 @@
+name: Tests & Deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  quality:
+    name: Lint & Build & Test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/sophia-ai-factory
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Lint
+        run: npx next lint
+        continue-on-error: true
+
+      - name: Build
+        run: npm run build
+
+      - name: Test
+        run: npm test
+        continue-on-error: true
+
+      - name: Security audit (production deps only)
+        run: npm audit --audit-level=high --omit=dev
+        continue-on-error: true
+
+  deploy:
+    name: Deploy to Cloudflare Workers
+    needs: quality
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Dependencies
+        run: npm install --legacy-peer-deps
+        working-directory: apps/sophia-ai-factory
+
+      - name: Build for Cloudflare (opennext)
+        run: npx opennextjs-cloudflare build
+        working-directory: apps/sophia-ai-factory
+
+      - name: Install root deps (for wrangler)
+        run: npm install --legacy-peer-deps
+
+      - name: Deploy to Cloudflare Workers
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: '4.80.0'
+          command: deploy

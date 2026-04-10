@@ -1,0 +1,712 @@
+{
+  "landing": {
+    "nav": {
+      "raas": "AI Automation",
+      "features": "Tính Năng",
+      "pricing": "Bảng Giá",
+      "guide": "Hướng Dẫn",
+      "affiliates": "Chương Trình Liên Kết",
+      "faq": "Câu Hỏi Thường Gặp",
+      "login": "Đăng Nhập",
+      "dashboard": "Bảng Điều Khiển",
+      "brand": "Sophia AI Factory"
+    },
+    "hero": {
+      "title_1": "Video Factory + AI Automation",
+      "title_2": "Một Nền Tảng — Vô Hạn Quy Mô",
+      "subtitle": "Tạo video, tìm lead, gửi chiến dịch — tất cả tự động hóa bằng AI.",
+      "cta_start": "Bắt Đầu Miễn Phí",
+      "cta_demo": "Tìm Hiểu Thêm",
+      "stats": {
+        "tools": "Công Cụ AI",
+        "videos": "Video Đã Tạo",
+        "automation": "Tự Động Hóa"
+      }
+    },
+    "workflow": {
+      "title": "Nhà Máy Nội Dung Tự Động Của Bạn",
+      "subtitle": "Từ ý tưởng đến thu nhập chỉ trong 4 bước đơn giản",
+      "steps": {
+        "select_niche": {
+          "title": "Chọn Ngách",
+          "description": "Chọn đối tượng mục tiêu và lĩnh vực nội dung"
+        },
+        "ai_generate": {
+          "title": "AI Tạo Nội Dung",
+          "description": "Để AI tạo kịch bản, video và lồng tiếng"
+        },
+        "publish": {
+          "title": "Xuất Bản",
+          "description": "Tự động phân phối đến nhiều kênh YouTube"
+        },
+        "profit": {
+          "title": "Thu Lợi",
+          "description": "Kiếm tiền từ quảng cáo và hoa hồng liên kết"
+        }
+      },
+      "cta": "Tham gia cùng 1.000+ nhà sáng tạo đang xây dựng đế chế nội dung"
+    },
+    "features": {
+      "title": "Mọi Thứ Bạn Cần Để Thống Trị",
+      "subtitle": "Tính năng mạnh mẽ dành cho nhà sáng tạo nội dung chuyên nghiệp",
+      "items": {
+        "multi_channel": {
+          "title": "Phân Phối Đa Kênh",
+          "description": "Quản lý 5+ kênh YouTube từ một bảng điều khiển. Mở rộng đế chế nội dung dễ dàng.",
+          "badge": "Growth"
+        },
+        "auto_affiliate": {
+          "title": "Tích Hợp Liên Kết Tự Động",
+          "description": "Tự động chèn liên kết tiếp thị vào mô tả video với theo dõi thông minh.",
+          "badge": "Premium"
+        },
+        "voice_cloning": {
+          "title": "Nhân Bản Giọng Nói KOL",
+          "description": "Nhân bản giọng nói với AI. Nghe chuyên nghiệp trong mọi video mà không cần thu âm.",
+          "badge": "Growth"
+        },
+        "script_gen": {
+          "title": "Tạo Kịch Bản AI",
+          "description": "Tạo kịch bản hấp dẫn cho mọi ngách trong vài giây. Tối ưu SEO và tập trung chuyển đổi.",
+          "badge": "Starter"
+        },
+        "auto_publish": {
+          "title": "Tự Động Xuất Bản 24/7",
+          "description": "Lên lịch và xuất bản video tự động. Nhà máy nội dung của bạn không bao giờ ngủ.",
+          "badge": "Growth"
+        },
+        "global_reach": {
+          "title": "Phủ Sóng Toàn Cầu",
+          "description": "Dịch và bản địa hóa nội dung cho khán giả quốc tế tự động.",
+          "badge": "Premium"
+        }
+      },
+      "highlight": "Gói Premium mở khóa tích hợp API với PartnerStack, Impact.com, và cập nhật tự động hàng tuần các chương trình liên kết."
+    },
+    "raas": {
+      "title": "Tự Động Hóa Kinh Doanh Bằng AI",
+      "subtitle": "17 lệnh để tự động hóa đề xuất, tạo khách hàng tiềm năng, email marketing và sản xuất video — qua Telegram hoặc API",
+      "badge": "RaaS — Doanh Thu Dưới Dạng Dịch Vụ",
+      "features": {
+        "proposal": {
+          "title": "Tạo Đề Xuất Kinh Doanh",
+          "description": "Tạo đề xuất chuyên nghiệp cho khách hàng trong vài phút với nội dung AI cá nhân hóa."
+        },
+        "lead": {
+          "title": "Tạo Khách Hàng Tiềm Năng",
+          "description": "Tự động tìm kiếm và đánh giá khách hàng tiềm năng trong mọi ngành. 50 lead chất lượng trong 60 giây."
+        },
+        "email": {
+          "title": "Tự Động Hóa Email",
+          "description": "Viết và gửi chiến dịch email cá nhân hóa ở quy mô lớn. Tỷ lệ mở cao hơn với nội dung tối ưu AI."
+        },
+        "commands": {
+          "title": "17 Lệnh AI",
+          "description": "Bộ lệnh tự động hóa kinh doanh đầy đủ qua Telegram bot hoặc REST API. Không cần lập trình."
+        }
+      },
+      "stats": {
+        "stat1": { "value": "17", "label": "Lệnh AI" },
+        "stat2": { "value": "500+", "label": "Đề Xuất Đã Tạo" },
+        "stat3": { "value": "< 60s", "label": "Thực Thi Nhiệm Vụ" },
+        "stat4": { "value": "99.9%", "label": "Uptime SLA" }
+      },
+      "terminal": {
+        "title": "Xem Hoạt Động Thực Tế",
+        "subtitle": "Chạy nhiệm vụ AI qua Telegram hoặc API — đề xuất, lead, video và nhiều hơn nữa",
+        "cta": "Truy cập qua Telegram bot @Sophia_Bbot và REST API — không cần lập trình"
+      }
+    },
+    "social_proof": {
+      "title": "Được Tin Dùng Bởi Nhà Sáng Tạo Toàn Cầu",
+      "subtitle": "Tham gia cùng hàng nghìn nhà sáng tạo nội dung đang xây dựng đế chế với Sophia AI",
+      "stats": {
+        "creators": "Nhà Sáng Tạo Hoạt Động",
+        "ai_tools": "Công Cụ AI Tích Hợp",
+        "videos": "Video Đã Tạo",
+        "proposals": "Đề Xuất Đã Tạo"
+      },
+      "testimonials": {
+        "creator_1": {
+          "name": "Michael Chen",
+          "role": "YouTuber, 500K+ subscribers",
+          "quote": "Sophia AI giảm 80% thời gian sản xuất video. Tôi đã tăng từ 2 video/tuần lên 10 mà không cần thuê thêm ai."
+        },
+        "creator_2": {
+          "name": "Trang Nguyễn",
+          "role": "Chuyên Gia Tiếp Thị Liên Kết",
+          "quote": "Riêng tính năng liên kết tự động đã hoàn vốn. Tôi đang kiếm $3.200/tháng hoa hồng thụ động."
+        },
+        "creator_3": {
+          "name": "Sarah Anderson",
+          "role": "Chủ Agency Số",
+          "quote": "Chúng tôi quản lý 15 kênh khách hàng từ một bảng điều khiển. Sophia AI là xương sống của agency."
+        }
+      },
+      "badges": {
+        "secure": "Mã Hóa 256-bit",
+        "rated": "Đánh Giá 4.9/5",
+        "certified": "Tuân Thủ SOC 2"
+      }
+    },
+    "pricing": {
+      "title": "Chọn Gói Của Bạn",
+      "subtitle": "Bảng giá hàng tháng đơn giản với đầy đủ tính năng",
+      "popular": "Phổ Biến Nhất",
+      "per_month": "/tháng",
+      "commitment": "Cam kết 12 tháng",
+      "get_started": "Bắt Đầu",
+      "processing": "Đang Xử Lý...",
+      "error_checkout": "Không thể bắt đầu thanh toán. Vui lòng thử lại.",
+      "error_network": "Lỗi mạng. Vui lòng thử lại.",
+      "master": {
+        "best_value": "Giá Trị Tốt Nhất — Tiết Kiệm 48%",
+        "one_time": "một lần",
+        "compare_price": "$9.588",
+        "compare_label": "so với $799/tháng × 12 tháng",
+        "cta": "Truy Cập Trọn Đời"
+      },
+      "features": {
+        "group_video": "Video Factory",
+        "group_raas": "AI Tự Động",
+        "templates_5": "5 mẫu video",
+        "campaigns_10": "10 chiến dịch/tháng",
+        "youtube_1": "1 kênh YouTube",
+        "auto_discovery": "Công Cụ Khám Phá Tự Động",
+        "basic_analytics": "Phân tích cơ bản",
+        "email_support": "Hỗ trợ email (48h)",
+        "unlimited_templates": "Mẫu video không giới hạn",
+        "campaigns_50": "50 chiến dịch/tháng",
+        "youtube_3": "3 kênh YouTube",
+        "advanced_analytics": "Phân Tích & Báo Cáo Nâng Cao",
+        "roi_calculator": "ROI Calculator",
+        "priority_support": "Hỗ Trợ Ưu Tiên (phản hồi 24h)",
+        "custom_brand": "Thiết Lập Thương Hiệu Riêng",
+        "custom_templates": "Templates tuỳ chỉnh",
+        "campaigns_unlimited": "Chiến dịch không giới hạn",
+        "youtube_unlimited": "Kênh YouTube không giới hạn",
+        "white_label": "White-label",
+        "founder_access": "Truy Cập Trực Tiếp Người Sáng Lập",
+        "api_access": "Truy Cập API",
+        "uptime_sla": "SLA Uptime 99,9%",
+        "everything_premium": "Tất cả Premium",
+        "lifetime_access": "Truy cập trọn đời",
+        "onboarding": "Onboarding VIP",
+        "vip_support": "Hỗ Trợ VIP Ưu Tiên Mãi Mãi",
+        "custom_scripts": "Script Tự Động Tùy Chỉnh",
+        "strategy_review": "Chiến lược hàng tháng",
+        "white_label_license": "Giấy Phép Nhãn Trắng Đầy Đủ",
+        "early_access": "Truy Cập Sớm Tính Năng Beta",
+        "mcu_1000": "1.000 MCU/tháng",
+        "mcu_5000": "5.000 MCU/tháng",
+        "mcu_20000": "20.000 MCU/tháng",
+        "mcu_100000": "100.000 MCU/tháng",
+        "ai_commands_5": "5 lệnh AI",
+        "ai_commands_15": "15 lệnh AI",
+        "ai_commands_15_custom": "15 lệnh AI + tuỳ chỉnh",
+        "ai_commands_unlimited": "Lệnh AI không giới hạn",
+        "team_members_1": "1 thành viên",
+        "team_members_5": "5 thành viên",
+        "team_members_unlimited": "Thành viên không giới hạn",
+        "api_webhooks": "API + Webhooks",
+        "custom_integrations": "Tích hợp tuỳ chỉnh"
+      },
+      "tiers": {
+        "starter": {
+          "name": "Starter",
+          "description": "Tự động hóa video AI hoàn chỉnh. Cam kết 12 tháng."
+        },
+        "growth": {
+          "name": "Growth",
+          "description": "Mở rộng sản xuất nội dung. Cam kết 12 tháng."
+        },
+        "premium": {
+          "name": "Premium",
+          "description": "Sức mạnh và hỗ trợ doanh nghiệp. Cam kết 12 tháng."
+        },
+        "master": {
+          "name": "Master",
+          "description": "Truy cập trọn đời. Một lần thanh toán. Bao gồm tất cả mãi mãi."
+        }
+      }
+    },
+    "roi": {
+      "title": "Tính Toán Doanh Thu Tiềm Năng",
+      "subtitle": "Xem bạn có thể kiếm được bao nhiêu với tự động hóa nội dung AI",
+      "calculator_title": "Máy Tính ROI",
+      "labels": {
+        "channels": "Số Kênh",
+        "videos_per_week": "Video Mỗi Tuần (mỗi kênh)",
+        "avg_views": "Lượt Xem Trung Bình Mỗi Video",
+        "projected_revenue": "Doanh Thu Dự Kiến Hàng Tháng",
+        "total_videos": "Tổng Video/Tháng",
+        "total_views": "Tổng Lượt Xem/Tháng"
+      },
+      "disclaimer": "Kết quả chỉ là ước tính và có thể thay đổi dựa trên ngách, chất lượng nội dung, tối ưu SEO và mức độ tương tác của khán giả. Doanh thu thực tế phụ thuộc vào nhiều yếu tố.",
+      "estimate_note": "* Ước tính dựa trên $2 CPM + hoa hồng liên kết"
+    },
+    "affiliate": {
+      "title": "Khám Phá Liên Kết Cao Cấp",
+      "subtitle": "Truy cập cơ sở dữ liệu chương trình liên kết trả hoa hồng cao. Tự động hóa nguồn thu nhập với các đối tác đã được chứng minh.",
+      "preview_tier": "Xem trước theo Gói:",
+      "commission": "Hoa Hồng",
+      "epc": "EPC",
+      "apply": "Đăng Ký Ngay",
+      "unlock": "Mở Khóa {tier}",
+      "upgrade": {
+        "title": "Chỉ Dành Cho {tier}",
+        "description": "Nâng cấp gói để truy cập đối tác liên kết cao cấp với EPC cao hơn.",
+        "button": "Nâng Cấp Gói"
+      }
+    },
+    "faq": {
+      "title": "Câu Hỏi Thường Gặp",
+      "subtitle": "Mọi thứ bạn cần biết về Nhà Máy Video AI",
+      "items": {
+        "quality": {
+          "question": "Nội dung do AI tạo có chất lượng cao không?",
+          "answer": "Có! Chúng tôi sử dụng các mô hình AI tiên tiến nhất (RunwayML Gen-3, Pika 1.5, ElevenLabs) để tạo video chuyên nghiệp. Bạn giữ toàn quyền kiểm soát sáng tạo với chỉnh sửa kịch bản, tùy chỉnh giọng nói và phê duyệt cuối cùng trước khi xuất bản."
+        },
+        "copyright": {
+          "question": "Vấn đề bản quyền và quyền sở hữu nội dung như thế nào?",
+          "answer": "Tất cả nội dung AI tạo qua nền tảng đều thuộc sở hữu của bạn. Chúng tôi sử dụng công cụ AI có giấy phép sử dụng thương mại. Bạn giữ 100% quyền sở hữu video, kênh và doanh thu."
+        },
+        "time": {
+          "question": "Mất bao lâu để tạo một video?",
+          "answer": "Với mẫu và tự động hóa, hầu hết video có thể tạo trong dưới 40 phút: 5 phút tạo kịch bản, 10 phút tạo video AI, 3 phút lồng tiếng, 15 phút chỉnh sửa và 5 phút tải lên. Sau khi thành thạo, nhiều nhà sáng tạo giảm xuống 20-30 phút mỗi video."
+        },
+        "skills": {
+          "question": "Tôi có cần kỹ năng kỹ thuật hoặc kinh nghiệm chỉnh sửa video không?",
+          "answer": "Không! Nền tảng được thiết kế cho người mới bắt đầu. Chúng tôi cung cấp hướng dẫn từng bước, mẫu có sẵn và tự động hóa AI xử lý phần phức tạp. Nếu bạn biết sử dụng YouTube và điền form, bạn có thể sử dụng hệ thống."
+        },
+        "support": {
+          "question": "Bạn cung cấp loại hỗ trợ nào?",
+          "answer": "Gói Starter bao gồm hỗ trợ email. Gói Growth thêm hỗ trợ chat với thời gian phản hồi nhanh hơn. Gói Premium bao gồm hỗ trợ ưu tiên 24/7 với quản lý tài khoản riêng và cuộc gọi chiến lược hàng tháng."
+        },
+        "money": {
+          "question": "Tôi có thể thực sự kiếm tiền với tiếp thị liên kết không?",
+          "answer": "Có, nhưng thành công phụ thuộc vào ngách, chất lượng nội dung và sự nhất quán. Công cụ liên kết tự động kết nối bạn với 20+ chương trình trả cao (SmartSuite 50%, Shopify 200%, v.v.). Nhiều nhà sáng tạo kiếm $500-$5.000/tháng hoa hồng sau khi xây dựng khán giả."
+        },
+        "tiers": {
+          "question": "Sự khác biệt giữa các gói giá là gì?",
+          "answer": "Starter ($199/tháng) cung cấp 5 mẫu, công cụ khám phá tự động, phân tích và hỗ trợ email. Growth ($399/tháng) mở khóa mẫu không giới hạn, phân tích nâng cao, máy tính ROI và hỗ trợ ưu tiên. Premium ($799/tháng) thêm mẫu tùy chỉnh, thiết lập nhãn trắng, truy cập người sáng lập và tích hợp API. Master ($4.999 một lần) bao gồm mọi thứ mãi mãi với đào tạo 1-1 và hỗ trợ VIP."
+        },
+        "refund": {
+          "question": "Có chính sách hoàn tiền không?",
+          "answer": "Có! Chúng tôi cam kết hoàn tiền 100% trong 30 ngày. Nếu bạn không hài lòng với nền tảng, liên hệ chúng tôi trong vòng 30 ngày kể từ ngày mua để được hoàn tiền đầy đủ, không hỏi lý do."
+        }
+      }
+    },
+    "footer": {
+      "brand": "Sophia AI Factory",
+      "description": "Biến nội dung thành đế chế. Nền tảng tạo video AI tự động, có thể mở rộng và sinh lời.",
+      "product": "Sản Phẩm",
+      "company": "Công Ty",
+      "links": {
+        "pricing": "Bảng Giá",
+        "features": "Tính Năng",
+        "affiliates": "Chương Trình Liên Kết",
+        "faq": "Câu Hỏi Thường Gặp"
+      },
+      "copyright": "© {year} Sophia AI Factory. Bảo lưu mọi quyền.",
+      "made_by": "Được tạo với ❤️ bởi"
+    },
+    "guide": {
+      "sidebar": {
+        "getting_started": "Bắt Đầu",
+        "how_it_works": "Cách Hoạt Động",
+        "screen_guide": "Hướng Dẫn Giao Diện",
+        "integrations": "Tích Hợp",
+        "commands": "Lệnh",
+        "faq": "Câu Hỏi Thường Gặp",
+        "telegram": "Bot Telegram"
+      },
+      "back_to_dashboard": "Quay Lại Bảng Điều Khiển",
+      "title": "Hướng Dẫn Sử Dụng"
+    }
+  },
+  "dashboard": {
+    "title": "Bảng Điều Khiển",
+    "subtitle": "Quản lý các chiến dịch video tự động của bạn",
+    "sidebar": {
+      "overview": "Tổng Quan",
+      "new_project": "Dự Án Mới",
+      "campaigns": "Chiến Dịch",
+      "analytics": "Phân Tích",
+      "my_videos": "Video Của Tôi",
+      "settings": "Cài Đặt",
+      "support": "Hỗ Trợ",
+      "api_docs": "Tài Liệu API",
+      "sign_out": "Đăng Xuất",
+      "missions": "Nhiệm Vụ AI",
+      "api_keys": "Khoá API",
+      "proposals": "Đề Xuất"
+    },
+    "missions": {
+      "page_title": "Nhiệm Vụ AI",
+      "page_subtitle": "Khởi chạy và theo dõi các tác vụ AI tự động",
+      "new_mission": "Nhiệm Vụ Mới",
+      "quick_launch": "Khởi Chạy Nhanh",
+      "active_missions": "Nhiệm Vụ Đang Chạy ({count})",
+      "history": "Lịch Sử Nhiệm Vụ",
+      "empty_history": "Chưa có nhiệm vụ nào. Khởi chạy nhiệm vụ đầu tiên.",
+      "mcu_balance": "Số Dư MCU",
+      "upgrade": "Nâng cấp gói",
+      "low_balance": "Số dư thấp — nâng cấp để tiếp tục",
+      "used_this_month": "Đã dùng tháng này",
+      "back_to_missions": "Quay lại Nhiệm Vụ",
+      "back_to_templates": "Quay lại mẫu",
+      "launch_mission": "Khởi Chạy Nhiệm Vụ",
+      "launching": "Đang khởi chạy...",
+      "balance": "Số dư",
+      "cost": "Chi phí",
+      "insufficient_credits": "Không đủ tín dụng — Nâng cấp gói",
+      "template_proposal": "Đề Xuất",
+      "template_blog": "Bài Blog",
+      "template_social": "Gói Mạng Xã Hội",
+      "template_video": "Video Script",
+      "not_found": "Không tìm thấy nhiệm vụ.",
+      "started_at": "Bắt đầu lúc {date}",
+      "pev_pipeline": "Quy Trình PEV",
+      "mission_failed": "Nhiệm vụ thất bại",
+      "execution_log": "Nhật Ký Thực Thi",
+      "result": "Kết Quả",
+      "view_output": "Xem Đầu Ra",
+      "mcu_breakdown": "Chi Tiết MCU",
+      "total": "Tổng Cộng"
+    },
+    "apiKeys": {
+      "page_title": "Khoá API",
+      "page_subtitle": "Quản lý khoá API RaaS cho tích hợp bên ngoài",
+      "title": "Khoá API",
+      "create_key": "Tạo Khoá",
+      "key_name": "Tên Khoá",
+      "key_name_placeholder": "VD: Máy chủ production",
+      "creating": "Đang tạo...",
+      "cancel": "Huỷ",
+      "done": "Xong — Tôi đã sao chép khoá",
+      "copy_now": "Sao Chép Khoá API",
+      "copy_warning": "Khoá này chỉ hiển thị một lần. Lưu trữ an toàn.",
+      "no_keys": "Chưa có khoá API nào.",
+      "calls_today": "Lượt gọi hôm nay",
+      "mcu_consumed": "MCU đã dùng (30 ngày)",
+      "avg_response_ms": "Thời gian phản hồi TB (ms)",
+      "col_name": "Tên",
+      "col_prefix": "Tiền tố khoá",
+      "col_status": "Trạng thái",
+      "col_last_used": "Dùng lần cuối",
+      "col_created": "Tạo lúc",
+      "active": "Đang hoạt động",
+      "revoked": "Đã thu hồi",
+      "revoke": "Thu hồi"
+    },
+    "proposals": {
+      "page_title": "Tạo Đề Xuất",
+      "page_subtitle": "Tạo đề xuất chuyên nghiệp cho khách hàng với AI",
+      "form_title": "Thông Tin Đề Xuất",
+      "client_name": "Tên Khách Hàng",
+      "client_company": "Công Ty",
+      "industry": "Ngành Nghề",
+      "industry_placeholder": "Agency Kỹ Thuật Số",
+      "pain_points": "Vấn Đề (mỗi dòng một vấn đề)",
+      "pain_points_placeholder": "Tỷ lệ chuyển đổi thấp\nTỷ lệ bỏ giỏ hàng cao",
+      "goals": "Mục Tiêu (mỗi dòng một mục tiêu)",
+      "goals_placeholder": "Tăng conversion 50%\nGiảm chi phí 30%",
+      "solution": "Mô Tả Giải Pháp",
+      "timeline": "Thời Gian Thực Hiện",
+      "investment": "Ngân Sách Dự Kiến",
+      "deliverables": "Kết Quả Bàn Giao (mỗi dòng một mục)",
+      "deliverables_placeholder": "Thiết kế lại landing page\nCài đặt A/B testing",
+      "tone": "Giọng Điệu",
+      "tone_professional": "Chuyên nghiệp",
+      "tone_friendly": "Thân thiện",
+      "tone_technical": "Kỹ thuật",
+      "length": "Độ Dài",
+      "length_short": "Ngắn (1.500-2.000 từ)",
+      "length_medium": "Trung bình (2.500-3.000 từ)",
+      "length_long": "Dài (3.500-4.000 từ)",
+      "generate": "Tạo Đề Xuất bằng AI",
+      "generating": "Đang tạo đề xuất...",
+      "preview": "Xem trước",
+      "quality_score": "Điểm Chất Lượng",
+      "quality_passed": "Đề xuất đạt tiêu chuẩn chất lượng",
+      "quality_review": "Nên xem lại trước khi gửi",
+      "editor_title": "Chỉnh Sửa Đề Xuất",
+      "save_changes": "Lưu Thay Đổi",
+      "saved": "Đã lưu",
+      "ai_generated": "AI tạo",
+      "edit": "Chỉnh sửa",
+      "preview_label": "Xem trước",
+      "empty_section": "Phần trống",
+      "section_executiveSummary": "Tóm Tắt Điều Hành",
+      "section_problemStatement": "Xác Định Vấn Đề",
+      "section_proposedSolution": "Giải Pháp Đề Xuất",
+      "section_timeline": "Lịch Trình",
+      "section_investment": "Đầu Tư",
+      "section_nextSteps": "Bước Tiếp Theo"
+    },
+    "header": {
+      "title": "Bảng Điều Khiển Sophia",
+      "brand": "Sophia AI"
+    },
+    "stats": {
+      "total_campaigns": "Tổng Chiến Dịch",
+      "active_campaigns": "Chiến Dịch Đang Chạy",
+      "completed_campaigns": "Đã Hoàn Thành"
+    },
+    "buttons": {
+      "upgrade": "Nâng Cấp",
+      "new_campaign": "Chiến Dịch Mới",
+      "view_details": "Xem Chi Tiết",
+      "retry": "Thử Lại",
+      "resume": "Tiếp Tục",
+      "watch_video": "Xem Video"
+    },
+    "general_audience": "Khán Giả Chung",
+    "toasts": {
+      "retry_started": "Đã Bắt Đầu Thử Lại",
+      "retry_started_desc": "Chiến dịch sẽ bắt đầu lại từ đầu.",
+      "retry_failed": "Thử Lại Thất Bại",
+      "resume_success": "Đã Tiếp Tục Chiến Dịch",
+      "resume_failed": "Tiếp Tục Thất Bại"
+    },
+    "empty_state": {
+      "title": "Chưa có chiến dịch nào",
+      "description": "Tạo chiến dịch video tự động đầu tiên của bạn.",
+      "action": "Tạo Chiến Dịch"
+    },
+    "error": {
+      "title": "Lỗi Bảng Điều Khiển",
+      "description": "Đã xảy ra sự cố khi tải dữ liệu bảng điều khiển.",
+      "reload": "Tải Lại Bảng Điều Khiển"
+    },
+    "export": {
+      "button": "Xuất",
+      "title": "Tùy Chọn Xuất",
+      "success": "Xuất Thành Công",
+      "success_desc": "Chiến dịch đã xuất dạng {format}",
+      "failed": "Xuất Thất Bại",
+      "status_label": "Trạng Thái",
+      "all_statuses": "Tất Cả Trạng Thái",
+      "start_date": "Ngày Bắt Đầu",
+      "end_date": "Ngày Kết Thúc"
+    },
+    "analytics": {
+      "title": "Bảng Phân Tích",
+      "subtitle": "Theo dõi hiệu suất và thống kê chiến dịch tự động",
+      "total_campaigns": "Tổng Chiến Dịch",
+      "all_time": "Tất cả chiến dịch",
+      "success_rate": "Tỷ Lệ Thành Công",
+      "completed_campaigns": "Chiến dịch hoàn thành",
+      "avg_completion_time": "Thời Gian Hoàn Thành TB",
+      "per_completed": "Mỗi chiến dịch hoàn thành",
+      "status_distribution": "Phân Bố Trạng Thái Chiến Dịch",
+      "recent_performance": "Hiệu Suất Gần Đây (Thời Lượng)",
+      "no_completed_data": "Chưa có dữ liệu chiến dịch hoàn thành",
+      "template_usage": "Sử Dụng Mẫu",
+      "duration_min": "Thời lượng (phút)",
+      "no_data": "Không có dữ liệu",
+      "no_licenses": "Không tìm thấy giấy phép",
+      "usage_title": "Tổng Quan Sử Dụng API",
+      "usage_subtitle": "Theo dõi lượt gọi API, tokens, credits và chi phí",
+      "total_requests": "Tổng Lượt Gọi",
+      "total_tokens": "Tổng Tokens",
+      "total_credits": "Tổng Credits",
+      "avg_response_time": "Thời Gian Phản Hồi TB",
+      "error_rate": "Tỷ Lệ Lỗi",
+      "est_cost": "Chi Phí Ước Tính",
+      "usage_over_time": "Sử Dụng Theo Thời Gian",
+      "service_breakdown": "Sử Dụng Theo Dịch Vụ",
+      "license_utilization": "Sử Dụng Giấy Phép Theo Gói",
+      "all_requests": "Tất cả lượt gọi",
+      "input_output": "Input + Output",
+      "per_request": "Mỗi lượt gọi",
+      "failed_requests": "Lượt gọi thất bại",
+      "based_on_usage": "Dựa trên sử dụng",
+      "advanced_analytics": "Phân Tích Nâng Cao",
+      "upgrade_for_details": "Nâng cấp lên Growth hoặc cao hơn để xem biểu đồ chi tiết",
+      "upgrade_for_licenses": "Nâng cấp để xem sử dụng giấy phép",
+      "usage_tab": "Sử Dụng API",
+      "campaigns_tab": "Chiến Dịch",
+      "revenue_tab": "Doanh Thu",
+      "licenses_tab": "Giấy Phép",
+      "export_csv": "Xuất CSV",
+      "export_disabled_hint": "Nâng cấp lên Growth+ để xuất dữ liệu",
+      "date_range": "Khoảng Thời Gian",
+      "last_24h": "24 Giờ Qua",
+      "last_7d": "7 Ngày Qua",
+      "last_30d": "30 Ngày Qua",
+      "last_90d": "90 Ngày Qua",
+      "custom_range": "Tùy Chỉnh",
+      "revenue_locked": "Doanh Thu Bị Khóa",
+      "upgrade_for_revenue": "Nâng cấp lên Premium để xem doanh thu",
+      "roi_locked": "Máy Tính ROI Bị Khóa",
+      "upgrade_for_roi": "Nâng cấp lên Premium để mở khóa máy tính ROI",
+      "roi_title": "Máy Tính ROI",
+      "roi_percent": "Tỷ Lệ ROI",
+      "payback_period": "Thời Gian Hoàn Vốn",
+      "projected_annual": "Doanh Thu Năm Dự Kiến",
+      "cost_per_credit": "Chi Phí Mỗi Credit",
+      "value_per_credit": "Giá Trị Mỗi Credit (USD)",
+      "calculate": "Tính Toán",
+      "return_on_investment": "Lợi Nhuận Đầu Tư",
+      "time_to_break_even": "Thời gian để hoàn vốn",
+      "license_cost": "Chi Phí Giấy Phép",
+      "months": "tháng",
+      "mrr": "Doanh Thu Tháng (MRR)",
+      "total_revenue": "Tổng Doanh Thu",
+      "one_time_revenue": "Doanh Thu Một Lần",
+      "recurring_revenue": "Doanh Thu Định Kỳ",
+      "master_tier_purchases": "Mua gói Master",
+      "growth_percent": "Tăng Trưởng",
+      "customers": "Khách Hàng",
+      "tier_breakdown": "Phân Theo Gói",
+      "revenue_trend": "Xu Hướng Doanh Thu",
+      "auto_refresh": "Tự Động Làm Mới",
+      "auto_refresh_on": "Tự động làm mới BẬT (30s)",
+      "auto_refresh_off": "Tự động làm mới TẮT",
+      "date_range_placeholder": "Date range placeholder"
+    },
+    "support": {
+      "title": "Hỗ Trợ",
+      "subtitle": "Nhận trợ giúp theo gói của bạn",
+      "current_plan": "Gói Của Bạn",
+      "response_time": "Thời Gian Phản Hồi",
+      "channel": "Kênh Hỗ Trợ",
+      "contact_us": "Cần trợ giúp? Liên hệ đội ngũ hỗ trợ của chúng tôi"
+    },
+    "api_docs": {
+      "title": "Tài Liệu API",
+      "subtitle": "Tích hợp Sophia AI vào quy trình của bạn",
+      "upgrade_required": "Yêu Cầu Gói Premium",
+      "upgrade_message": "Truy cập API dành cho người dùng gói Premium và Master. Nâng cấp gói để mở khóa tích hợp API.",
+      "view_plans": "Xem Các Gói",
+      "api_key": "API Key Của Bạn",
+      "api_key_hint": "Liên hệ hỗ trợ để tạo API key",
+      "endpoints": "Các Endpoint Có Sẵn"
+    },
+    "crossSell": {
+      "raas_title": "Mở Khoá Tự Động Hoá Kinh Doanh AI",
+      "raas_desc": "Tạo đề xuất, tìm kiếm khách hàng và chạy email tự động — tất cả bằng lệnh AI.",
+      "raas_cta": "Thử Tạo Đề Xuất",
+      "video_title": "Tạo Video Affiliate Với AI",
+      "video_desc": "Biến bất kỳ chủ đề nào thành nội dung video tự động. Ra mắt chiến dịch đầu tiên trong vài phút.",
+      "video_cta": "Tạo Video",
+      "dismiss": "Đóng"
+    }
+  },
+  "pricing": {
+    "nav_dashboard": "Bảng Điều Khiển",
+    "combined_badge": "Video Factory + Tự Động Hoá AI",
+    "combined_title": "Video Factory + Tự Động Hoá AI — Một Nền Tảng",
+    "combined_subtitle": "Tất cả công cụ bạn cần để tự động hoá sản xuất nội dung và quy trình kinh doanh",
+    "coupon": {
+      "label": "Bạn có mã giảm giá?",
+      "placeholder": "NHẬP MÃ",
+      "apply": "Áp dụng",
+      "applying": "Đang áp dụng...",
+      "clear": "Xoá",
+      "applied": "Đã áp dụng '{code}' — giảm {pct}%!",
+      "invalid": "Mã giảm giá không hợp lệ hoặc đã hết hạn.",
+      "network_error": "Không thể kết nối dịch vụ. Vui lòng thử lại."
+    }
+  },
+  "campaign": {
+    "template_selection": {
+      "title": "Chọn Mẫu",
+      "subtitle": "Bắt đầu với mẫu có sẵn hoặc tạo từ đầu"
+    },
+    "customization": {
+      "title": "Tùy Chỉnh Chiến Dịch",
+      "campaign_title": "Tiêu Đề Chiến Dịch",
+      "video_topic": "Chủ Đề Video",
+      "video_topic_hint": "Video này nên nói về gì?",
+      "target_audience": "Đối Tượng Mục Tiêu",
+      "target_audience_hint": "Video này dành cho ai?",
+      "target_platforms": "Nền Tảng Mục Tiêu",
+      "platforms_hint": "Chọn nền tảng để xuất bản. Nhiều nền tảng yêu cầu gói Premium.",
+      "template_settings": "Cài Đặt Mẫu",
+      "tone": "Giọng Điệu",
+      "duration": "Thời Lượng"
+    },
+    "actions": {
+      "change_template": "Đổi Mẫu",
+      "create_campaign": "Tạo Chiến Dịch",
+      "creating": "Đang Tạo..."
+    },
+    "status": {
+      "draft": "Bản Nháp",
+      "queued": "Đang Chờ",
+      "processing_script": "Đang Xử Lý Kịch Bản",
+      "processing_video": "Đang Xử Lý Video",
+      "completed": "Đã Hoàn Thành",
+      "failed": "Thất Bại"
+    },
+    "errors": {
+      "something_wrong": "Đã xảy ra lỗi",
+      "create_failed": "Tạo chiến dịch thất bại"
+    },
+    "detail": {
+      "back": "Quay Lại Chiến Dịch",
+      "untitled": "Chiến Dịch Không Tên",
+      "created": "Đã Tạo",
+      "retry": "Thử Tạo Lại",
+      "script": "Kịch Bản Đã Tạo",
+      "scene": "Cảnh",
+      "visual": "Hình Ảnh",
+      "title": "Chi Tiết Chiến Dịch",
+      "topic": "Chủ Đề",
+      "audience": "Khán Giả Mục Tiêu",
+      "template": "Mẫu",
+      "status": "Trạng Thái",
+      "progress": "Tiến Độ",
+      "system_info": "Thông Tin Hệ Thống",
+      "id": "ID",
+      "updated": "Đã Cập Nhật",
+      "na": "N/A",
+      "general": "Chung"
+    }
+  },
+  "login": {
+    "title": "Đăng Nhập",
+    "emailLabel": "Địa chỉ Email",
+    "sendLink": "Gửi liên kết đăng nhập",
+    "checkEmail": "Kiểm tra email để lấy liên kết đăng nhập",
+    "error": "Có lỗi xảy ra",
+    "loading": "Loading"
+  },
+  "admin": {
+    "users": {
+      "title": "Quản lý người dùng",
+      "invite": "Mời khách hàng mới",
+      "email": "Email",
+      "tier": "Gói",
+      "status": "Trạng thái",
+      "invited": "Đã mời",
+      "active": "Đang hoạt động"
+    }
+  },
+  "common": {
+    "loading": "Đang Tải...",
+    "error": "Lỗi",
+    "success": "Thành Công"
+  },
+  "title": "Title",
+  "topic": "Topic",
+  "na": "Na",
+  "audience": "Audience",
+  "general": "General",
+  "template": "Template",
+  "status": "Status",
+  "progress": "Progress",
+  "system_info": "System info",
+  "id": "Id",
+  "updated": "Updated",
+  "back": "Back",
+  "untitled": "Untitled",
+  "created": "Created",
+  "retry": "Retry",
+  "script": "Script",
+  "scene": "Scene",
+  "visual": "Visual"
+}

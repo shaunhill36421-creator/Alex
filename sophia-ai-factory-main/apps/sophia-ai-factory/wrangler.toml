@@ -1,0 +1,24 @@
+# Sophia Video Factory — Cloudflare Workers (OpenNext)
+# Deploy: npm run build && npx wrangler deploy
+name = "sophia-ai-factory"
+main = ".open-next/worker.js"
+compatibility_date = "2026-03-17"
+compatibility_flags = ["nodejs_compat", "global_fetch_strictly_public"]
+
+[assets]
+directory = ".open-next/assets"
+binding = "ASSETS"
+
+[[r2_buckets]]
+binding = "NEXT_INC_CACHE_R2_BUCKET"
+bucket_name = "sophia-ai-factory-opennext-cache"
+
+[[services]]
+binding = "WORKER_SELF_REFERENCE"
+service = "sophia-ai-factory"
+
+[images]
+binding = "IMAGES"
+
+[vars]
+NEXT_PUBLIC_MOCK_AI_SERVICES = "true"

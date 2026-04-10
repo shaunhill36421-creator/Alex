@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌅 Beach Walk - Cô Gái Đi Dạo Biển</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;1,300&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            overflow: hidden;
+            background: #0a0a1a;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        .scene {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Sky gradient */
+        .sky {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 55%;
+            background: linear-gradient(
+                180deg,
+                #1a0533 0%,
+                #2d1b4e 15%,
+                #6b3a7d 30%,
+                #c4547a 45%,
+                #e8845c 60%,
+                #f5b042 75%,
+                #fcd34d 90%,
+                #fff7e0 100%
+            );
+            animation: skyShift 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes skyShift {
+            0% { filter: brightness(1) saturate(1); }
+            50% { filter: brightness(1.1) saturate(1.15); }
+            100% { filter: brightness(0.95) saturate(1.05); }
+        }
+
+        /* Sun */
+        .sun {
+            position: absolute;
+            bottom: 42%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #fff7e0 0%, #fcd34d 30%, #f59e0b 60%, #ea580c 100%);
+            box-shadow: 
+                0 0 60px rgba(252, 211, 77, 0.8),
+                0 0 120px rgba(245, 158, 11, 0.5),
+                0 0 200px rgba(234, 88, 12, 0.3);
+            animation: sunGlow 4s ease-in-out infinite alternate, sunSet 25s linear infinite;
+        }
+
+        @keyframes sunGlow {
+            0% { box-shadow: 0 0 60px rgba(252, 211, 77, 0.8), 0 0 120px rgba(245, 158, 11, 0.5), 0 0 200px rgba(234, 88, 12, 0.3); }
+            100% { box-shadow: 0 0 80px rgba(252, 211, 77, 1), 0 0 160px rgba(245, 158, 11, 0.7), 0 0 250px rgba(234, 88, 12, 0.4); }
+        }
+
+        @keyframes sunSet {
+            0% { bottom: 43%; }
+            50% { bottom: 40%; }
+            100% { bottom: 43%; }
+        }
+
+        /* Sun reflection on water */
+        .sun-reflection {
+            position: absolute;
+            bottom: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 30%;
+            background: linear-gradient(
+                180deg,
+                rgba(252, 211, 77, 0.9) 0%,
+                rgba(245, 158, 11, 0.6) 30%,
+                rgba(234, 88, 12, 0.3) 60%,
+                transparent 100%
+            );
+            filter: blur(8px);
+            animation: reflectionShimmer 2s ease-in-out infinite;
+        }
+
+        @keyframes reflectionShimmer {
+            0%, 100% { width: 8px; opacity: 0.8; }
+            25% { width: 15px; opacity: 1; }
+            50% { width: 6px; opacity: 0.6; }
+            75% { width: 12px; opacity: 0.9; }
+        }
+
+        /* Clouds */
+        .cloud {
+            position: absolute;
+            background: rgba(255, 247, 224, 0.15);
+            border-radius: 50%;
+            filter: blur(15px);
+        }
+
+        .cloud-1 {
+            width: 300px;
+            height: 30px;
+            top: 8%;
+            left: -10%;
+            animation: cloudFloat 45s linear infinite;
+        }
+
+        .cloud-2 {
+            width: 200px;
+            height: 25px;
+            top: 15%;
+            left: 20%;
+            animation: cloudFloat 55s linear infinite;
+            animation-delay: -15s;
+        }
+
+        .cloud-3 {
+            width: 250px;
+            height: 20px;
+            top: 5%;
+            left: 60%;
+            animation: cloudFloat 50s linear infinite;
+            animation-delay: -25s;
+        }
+
+        @keyframes cloudFloat {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(calc(100vw + 100%)); }
+        }
+
+        /* Ocean */
+        .ocean {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(
+                180deg,
+                #1e6091 0%,
+                #1a7a8a 15%,
+                #0f8b94 30%,
+                #148d8a 50%,
+                #1a8a78 70%,
+                #c2956a 85%,
+                #d4a574 95%,
+                #dbb78a 100%
+            );
+        }
+
+        /* Waves */
+        .wave {
+            position: absolute;
+            width: 200%;
+            height: 100%;
+            left: 0;
+        }
+
+        .wave-1 {
+            bottom: 25%;
+            height: 8px;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 80px,
+                rgba(255, 255, 255, 0.15) 80px,
+                rgba(255, 255, 255, 0.15) 160px
+            );
+            animation: waveMove 8s linear infinite;
+        }
+
+        .wave-2 {
+            bottom: 20%;
+            height: 6px;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 100px,
+                rgba(255, 255, 255, 0.12) 100px,
+                rgba(255, 255, 255, 0.12) 200px
+            );
+            animation: waveMove 10s linear infinite reverse;
+        }
+
+        .wave-3 {
+            bottom: 15%;
+            height: 10px;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 120px,
+                rgba(255, 255, 255, 0.2) 120px,
+                rgba(255, 255, 255, 0.2) 240px
+            );
+            animation: waveMove 6s linear infinite;
+        }
+
+        @keyframes waveMove {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Shore foam */
+        .shore-foam {
+            position: absolute;
+            bottom: 8%;
+            left: 0;
+            width: 100%;
+            height: 40px;
+            background: linear-gradient(
+                0deg,
+                rgba(255, 255, 255, 0.4) 0%,
+                rgba(255, 255, 255, 0.1) 50%,
+                transparent 100%
+            );
+            animation: foamPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes foamPulse {
+            0%, 100% { bottom: 8%; opacity: 0.6; height: 40px; }
+            50% { bottom: 10%; opacity: 1; height: 55px; }
+        }
+
+        .shore-foam-2 {
+            position: absolute;
+            bottom: 6%;
+            left: 0;
+            width: 100%;
+            height: 25px;
+            background: linear-gradient(
+                0deg,
+                rgba(255, 255, 255, 0.6) 0%,
+                rgba(255, 255, 255, 0.2) 50%,
+                transparent 100%
+            );
+            animation: foamPulse2 4s ease-in-out infinite;
+            animation-delay: -2s;
+        }
+
+        @keyframes foamPulse2 {
+            0%, 100% { bottom: 6%; opacity: 0.4; }
+            50% { bottom: 8.5%; opacity: 0.8; }
+        }
+
+        /* Beach / Sand */
+        .beach {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 10%;
+            background: linear-gradient(
+                180deg,
+                #c4956a 0%,
+                #d4a574 30%,
+                #dbb78a 60%,
+                #e8c99d 100%
+            );
+        }
+
+        /* Footprints in sand */
+        .footprint {
+            position: absolute;
+            bottom: 5%;
+            width: 8px;
+            height: 14px;
+            background: rgba(160, 120, 80, 0.4);
+            border-radius: 40% 40% 30% 30%;
+            animation: fadeFootprint 12s linear infinite;
+        }
+
+        @keyframes fadeFootprint {
+            0% { opacity: 0; }
+            10% { opacity: 0.5; }
+            80% { opacity: 0.3; }
+            100% { opacity: 0; }
+        }
+
+        /* Girl walking - using the generated image */
+        .girl-container {
+            position: absolute;
+            bottom: 5%;
+            z-index: 10;
+            animation: girlWalk 18s linear infinite;
+        }
+
+        .girl-image {
+            width: 280px;
+            height: auto;
+            filter: brightness(0.95) contrast(1.05);
+            animation: girlBob 1.2s ease-in-out infinite;
+        }
+
+        @keyframes girlWalk {
+            0% { left: -15%; }
+            100% { left: 110%; }
+        }
+
+        @keyframes girlBob {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-4px) rotate(0.5deg); }
+            50% { transform: translateY(0) rotate(0deg); }
+            75% { transform: translateY(-3px) rotate(-0.5deg); }
+        }
+
+        /* Hair blowing animation overlay */
+        .girl-container::after {
+            content: '';
+            position: absolute;
+            top: 15%;
+            right: 5%;
+            width: 40px;
+            height: 60px;
+            background: transparent;
+            animation: hairBlow 2s ease-in-out infinite;
+        }
+
+        /* Dress flutter shadow */
+        .girl-shadow {
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 15px;
+            background: rgba(0, 0, 0, 0.15);
+            border-radius: 50%;
+            filter: blur(5px);
+            animation: shadowPulse 1.2s ease-in-out infinite;
+        }
+
+        @keyframes shadowPulse {
+            0%, 100% { width: 80px; opacity: 0.15; }
+            50% { width: 90px; opacity: 0.1; }
+        }
+
+        /* Birds */
+        .bird {
+            position: absolute;
+            animation: birdFly 12s linear infinite;
+        }
+
+        .bird::before, .bird::after {
+            content: '';
+            position: absolute;
+            background: rgba(30, 20, 40, 0.6);
+            width: 12px;
+            height: 2px;
+            border-radius: 2px;
+        }
+
+        .bird::before {
+            transform: rotate(-20deg);
+            transform-origin: right center;
+            animation: wingFlap 0.6s ease-in-out infinite;
+        }
+
+        .bird::after {
+            left: 10px;
+            transform: rotate(20deg);
+            transform-origin: left center;
+            animation: wingFlap 0.6s ease-in-out infinite reverse;
+        }
+
+        @keyframes wingFlap {
+            0%, 100% { transform: rotate(-20deg); }
+            50% { transform: rotate(-40deg); }
+        }
+
+        @keyframes birdFly {
+            0% { transform: translate(-50px, 0); }
+            100% { transform: translate(calc(100vw + 100px), -50px); }
+        }
+
+        .bird-1 { top: 12%; left: -5%; animation-duration: 15s; animation-delay: 0s; }
+        .bird-2 { top: 10%; left: -8%; animation-duration: 16s; animation-delay: 0.5s; }
+        .bird-3 { top: 14%; left: -3%; animation-duration: 14s; animation-delay: 1s; }
+        .bird-4 { top: 18%; left: -10%; animation-duration: 18s; animation-delay: 3s; }
+        .bird-5 { top: 8%; left: -6%; animation-duration: 17s; animation-delay: 5s; }
+
+        /* Sparkles on water */
+        .sparkle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            animation: sparkleAnim 2s ease-in-out infinite;
+        }
+
+        @keyframes sparkleAnim {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        /* Palm tree silhouettes */
+        .palm-tree {
+            position: absolute;
+            z-index: 5;
+        }
+
+        .palm-trunk {
+            position: absolute;
+            bottom: 0;
+            width: 8px;
+            height: 200px;
+            background: linear-gradient(90deg, #1a0f05, #2d1b0e, #1a0f05);
+            border-radius: 4px;
+            transform: rotate(-5deg);
+            transform-origin: bottom center;
+        }
+
+        .palm-leaves {
+            position: absolute;
+            bottom: 190px;
+            left: -40px;
+            width: 90px;
+            height: 60px;
+        }
+
+        .palm-leaf {
+            position: absolute;
+            width: 60px;
+            height: 8px;
+            background: #0d2b1a;
+            border-radius: 0 80% 0 80%;
+            transform-origin: left center;
+            animation: palmSway 4s ease-in-out infinite;
+        }
+
+        .palm-leaf:nth-child(1) { transform: rotate(-30deg); animation-delay: 0s; }
+        .palm-leaf:nth-child(2) { transform: rotate(-10deg); animation-delay: 0.3s; }
+        .palm-leaf:nth-child(3) { transform: rotate(10deg); animation-delay: 0.6s; }
+        .palm-leaf:nth-child(4) { transform: rotate(30deg); animation-delay: 0.9s; }
+        .palm-leaf:nth-child(5) { transform: rotate(50deg); animation-delay: 1.2s; }
+        .palm-leaf:nth-child(6) { transform: rotate(-50deg); animation-delay: 0.5s; width: 50px; }
+
+        @keyframes palmSway {
+            0%, 100% { transform: rotate(var(--base)) translateY(0); }
+            50% { transform: rotate(calc(var(--base) + 5deg)) translateY(-2px); }
+        }
+
+        .palm-tree-1 { left: 3%; bottom: 8%; }
+        .palm-tree-1 .palm-trunk { height: 250px; }
+        .palm-tree-1 .palm-leaves { bottom: 240px; }
+
+        .palm-tree-2 { right: 8%; bottom: 8%; }
+        .palm-tree-2 .palm-trunk { height: 200px; transform: rotate(5deg); }
+        .palm-tree-2 .palm-leaves { bottom: 190px; }
+
+        /* Title text overlay */
+        .title-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 20;
+            pointer-events: none;
+            animation: titleSequence 18s ease-in-out infinite;
+        }
+
+        .title-main {
+            font-family: 'Dancing Script', cursive;
+            font-size: 72px;
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 
+                0 0 30px rgba(252, 211, 77, 0.8),
+                0 0 60px rgba(245, 158, 11, 0.4),
+                0 4px 8px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            animation: titleFadeIn 18s ease-in-out infinite;
+            letter-spacing: 3px;
+        }
+
+        .title-sub {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-weight: 300;
+            font-style: italic;
+            color: rgba(255, 247, 224, 0.9);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            margin-top: 15px;
+            opacity: 0;
+            animation: subtitleFadeIn 18s ease-in-out infinite;
+            letter-spacing: 5px;
+        }
+
+        @keyframes titleFadeIn {
+            0% { opacity: 0; transform: translateY(30px); }
+            8% { opacity: 1; transform: translateY(0); }
+            25% { opacity: 1; transform: translateY(0); }
+            35% { opacity: 0; transform: translateY(-20px); }
+            100% { opacity: 0; }
+        }
+
+        @keyframes subtitleFadeIn {
+            0%, 5% { opacity: 0; transform: translateY(20px); }
+            12% { opacity: 1; transform: translateY(0); }
+            25% { opacity: 1; transform: translateY(0); }
+            35% { opacity: 0; transform: translateY(-20px); }
+            100% { opacity: 0; }
+        }
+
+        /* Cinematic bars */
+        .cinema-bar {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 8%;
+            background: #000;
+            z-index: 25;
+        }
+
+        .cinema-bar-top { top: 0; }
+        .cinema-bar-bottom { bottom: 0; }
+
+        /* Lens flare */
+        .lens-flare {
+            position: absolute;
+            top: 35%;
+            left: 48%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 15;
+            animation: flarePulse 5s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes flarePulse {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.2); }
+        }
+
+        /* Vignette effect */
+        .vignette {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, transparent 50%, rgba(0, 0, 0, 0.4) 100%);
+            z-index: 18;
+            pointer-events: none;
+        }
+
+        /* Film grain overlay */
+        .grain {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 19;
+            pointer-events: none;
+            opacity: 0.04;
+            animation: grainAnim 0.5s steps(1) infinite;
+        }
+
+        @keyframes grainAnim {
+            0% { background-position: 0 0; }
+            20% { background-position: -20px 20px; }
+            40% { background-position: 20px -20px; }
+            60% { background-position: -20px -20px; }
+            80% { background-position: 20px 20px; }
+            100% { background-position: 0 0; }
+        }
+
+        /* Particles - floating light */
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: rgba(255, 220, 150, 0.6);
+            border-radius: 50%;
+            animation: particleFloat 8s ease-in-out infinite;
+        }
+
+        @keyframes particleFloat {
+            0% { transform: translateY(0) translateX(0); opacity: 0; }
+            20% { opacity: 0.8; }
+            50% { transform: translateY(-100px) translateX(30px); opacity: 0.4; }
+            80% { opacity: 0.6; }
+            100% { transform: translateY(-200px) translateX(-20px); opacity: 0; }
+        }
+
+        /* Quote text */
+        .quote {
+            position: absolute;
+            bottom: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 22;
+            pointer-events: none;
+            text-align: center;
+            opacity: 0;
+            animation: quoteAppear 18s ease-in-out infinite;
+        }
+
+        .quote-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            font-style: italic;
+            color: rgba(255, 247, 224, 0.85);
+            text-shadow: 0 2px 15px rgba(0, 0, 0, 0.5);
+            letter-spacing: 2px;
+        }
+
+        @keyframes quoteAppear {
+            0%, 50% { opacity: 0; transform: translateX(-50%) translateY(20px); }
+            60% { opacity: 1; transform: translateX(-50%) translateY(0); }
+            85% { opacity: 1; transform: translateX(-50%) translateY(0); }
+            95% { opacity: 0; transform: translateX(-50%) translateY(-10px); }
+            100% { opacity: 0; }
+        }
+
+        /* Real image overlay - the generated photo */
+        .photo-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            z-index: 21;
+            opacity: 0;
+            animation: photoReveal 18s ease-in-out infinite;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+        }
+
+        .photo-overlay img {
+            width: 400px;
+            height: auto;
+            display: block;
+        }
+
+        @keyframes photoReveal {
+            0%, 35% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+            45% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            55% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            65% { opacity: 0; transform: translate(-50%, -50%) scale(1.05); }
+            100% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="scene" id="scene">
+        <!-- Sky -->
+        <div class="sky"></div>
+
+        <!-- Clouds -->
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
+
+        <!-- Sun -->
+        <div class="sun"></div>
+        <div class="sun-reflection"></div>
+
+        <!-- Lens Flare -->
+        <div class="lens-flare"></div>
+
+        <!-- Birds -->
+        <div class="bird bird-1"></div>
+        <div class="bird bird-2"></div>
+        <div class="bird bird-3"></div>
+        <div class="bird bird-4"></div>
+        <div class="bird bird-5"></div>
+
+        <!-- Ocean -->
+        <div class="ocean">
+            <div class="wave wave-1"></div>
+            <div class="wave wave-2"></div>
+            <div class="wave wave-3"></div>
+        </div>
+
+        <!-- Shore foam -->
+        <div class="shore-foam"></div>
+        <div class="shore-foam-2"></div>
+
+        <!-- Beach -->
+        <div class="beach"></div>
+
+        <!-- Palm Trees -->
+        <div class="palm-tree palm-tree-1">
+            <div class="palm-trunk"></div>
+            <div class="palm-leaves">
+                <div class="palm-leaf" style="--base: -30deg"></div>
+                <div class="palm-leaf" style="--base: -10deg"></div>
+                <div class="palm-leaf" style="--base: 10deg"></div>
+                <div class="palm-leaf" style="--base: 30deg"></div>
+                <div class="palm-leaf" style="--base: 50deg"></div>
+                <div class="palm-leaf" style="--base: -50deg"></div>
+            </div>
+        </div>
+
+        <div class="palm-tree palm-tree-2">
+            <div class="palm-trunk"></div>
+            <div class="palm-leaves">
+                <div class="palm-leaf" style="--base: -30deg"></div>
+                <div class="palm-leaf" style="--base: -10deg"></div>
+                <div class="palm-leaf" style="--base: 10deg"></div>
+                <div class="palm-leaf" style="--base: 30deg"></div>
+                <div class="palm-leaf" style="--base: 50deg"></div>
+                <div class="palm-leaf" style="--base: -50deg"></div>
+            </div>
+        </div>
+
+        <!-- Girl walking -->
+        <div class="girl-container">
+            <img class="girl-image" src="beach_girl.png" alt="Beautiful girl walking on beach">
+            <div class="girl-shadow"></div>
+        </div>
+
+        <!-- Sparkles on water -->
+        <div class="sparkle" style="top: 40%; left: 20%; animation-delay: 0s;"></div>
+        <div class="sparkle" style="top: 38%; left: 35%; animation-delay: 0.5s;"></div>
+        <div class="sparkle" style="top: 42%; left: 50%; animation-delay: 1s;"></div>
+        <div class="sparkle" style="top: 36%; left: 65%; animation-delay: 1.5s;"></div>
+        <div class="sparkle" style="top: 44%; left: 80%; animation-delay: 0.8s;"></div>
+        <div class="sparkle" style="top: 39%; left: 15%; animation-delay: 1.2s;"></div>
+        <div class="sparkle" style="top: 43%; left: 45%; animation-delay: 0.3s;"></div>
+        <div class="sparkle" style="top: 37%; left: 72%; animation-delay: 1.8s;"></div>
+        <div class="sparkle" style="top: 41%; left: 90%; animation-delay: 0.7s;"></div>
+        <div class="sparkle" style="top: 45%; left: 30%; animation-delay: 1.4s;"></div>
+
+        <!-- Floating particles -->
+        <div class="particle" style="top: 50%; left: 10%; animation-delay: 0s;"></div>
+        <div class="particle" style="top: 60%; left: 25%; animation-delay: 2s;"></div>
+        <div class="particle" style="top: 45%; left: 40%; animation-delay: 4s;"></div>
+        <div class="particle" style="top: 55%; left: 60%; animation-delay: 1s;"></div>
+        <div class="particle" style="top: 50%; left: 75%; animation-delay: 3s;"></div>
+        <div class="particle" style="top: 65%; left: 85%; animation-delay: 5s;"></div>
+
+        <!-- Footprints -->
+        <div class="footprint" style="left: 15%; animation-delay: 0s;"></div>
+        <div class="footprint" style="left: 18%; animation-delay: 0.8s; bottom: 4.5%;"></div>
+        <div class="footprint" style="left: 22%; animation-delay: 1.6s;"></div>
+        <div class="footprint" style="left: 25%; animation-delay: 2.4s; bottom: 4.5%;"></div>
+        <div class="footprint" style="left: 29%; animation-delay: 3.2s;"></div>
+
+        <!-- Vignette -->
+        <div class="vignette"></div>
+
+        <!-- Film grain -->
+        <div class="grain"></div>
+
+        <!-- Title overlay -->
+        <div class="title-overlay">
+            <div class="title-main">Dạo Bước Bên Biển</div>
+            <div class="title-sub">✦ GOLDEN HOUR ✦</div>
+        </div>
+
+        <!-- Photo reveal -->
+        <div class="photo-overlay">
+            <img src="beach_girl.png" alt="Beach walking girl">
+        </div>
+
+        <!-- Quote -->
+        <div class="quote">
+            <div class="quote-text">"Nơi sóng biển nhẹ nhàng, bước chân em in dấu trên cát..."</div>
+        </div>
+
+        <!-- Cinematic bars -->
+        <div class="cinema-bar cinema-bar-top"></div>
+        <div class="cinema-bar cinema-bar-bottom"></div>
+    </div>
+
+    <script>
+        // Dynamic sparkle generation
+        function createSparkle() {
+            const scene = document.getElementById('scene');
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.top = (35 + Math.random() * 15) + '%';
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.animationDuration = (1.5 + Math.random() * 2) + 's';
+            scene.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), 4000);
+        }
+        setInterval(createSparkle, 300);
+
+        // Dynamic particle generation
+        function createParticle() {
+            const scene = document.getElementById('scene');
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.top = (40 + Math.random() * 30) + '%';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.width = (1 + Math.random() * 3) + 'px';
+            particle.style.height = particle.style.width;
+            particle.style.animationDuration = (5 + Math.random() * 5) + 's';
+            scene.appendChild(particle);
+            setTimeout(() => particle.remove(), 10000);
+        }
+        setInterval(createParticle, 800);
+    </script>
+</body>
+</html>
