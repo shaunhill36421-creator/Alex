@@ -22,6 +22,8 @@ export const apiKeysSchema = z.object({
   openai: z.string().optional().or(z.literal('')),
   anthropic: z.string().optional().or(z.literal('')),
   elevenlabs: z.string().optional().or(z.literal('')),
+  heygen: z.string().optional().or(z.literal('')),
+  muapi: z.string().optional().or(z.literal('')),
 });
 
 // Combined Form Schema

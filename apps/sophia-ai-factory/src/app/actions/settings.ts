@@ -50,6 +50,8 @@ export async function getUserProfile(): Promise<UserProfileFormValues> {
     openai: apiKeys.openai ? '********' : '',
     anthropic: apiKeys.anthropic ? '********' : '',
     elevenlabs: apiKeys.elevenlabs ? '********' : '',
+    heygen: apiKeys.heygen ? '********' : '',
+    muapi: apiKeys.muapi ? '********' : '',
   };
 
   const currentSettings = (profile.settings as unknown as UserSettings) || {};
@@ -140,6 +142,18 @@ export async function updateUserProfile(data: UserProfileFormValues) {
        delete newEncryptedKeys.elevenlabs;
     }
 
+    if (apiKeys.heygen && apiKeys.heygen !== '********') {
+      newEncryptedKeys.heygen = encrypt(apiKeys.heygen);
+    } else if (apiKeys.heygen === '') {
+       delete newEncryptedKeys.heygen;
+    }
+
+    if (apiKeys.muapi && apiKeys.muapi !== '********') {
+      newEncryptedKeys.muapi = encrypt(apiKeys.muapi);
+    } else if (apiKeys.muapi === '') {
+       delete newEncryptedKeys.muapi;
+    }
+
     // 3. Update Profile Table
     const { error: updateError } = await supabase
       .from('user_profiles')
@@ -153,10 +167,12 @@ export async function updateUserProfile(data: UserProfileFormValues) {
 
     if (updateError) throw updateError;
 
-    revalidatePath('/settings');
+    revalidatePath('/dashboard/settings');
     return { success: true };
 
-  } catch {
-    return { error: 'Failed to update profile' };
+  } catch (error) {
+    console.error('Error updating profile:', error);
+    const message = error instanceof Error ? error.message : 'Unknown error';
+    return { error: `Failed to update profile: ${message}` };
   }
 }
