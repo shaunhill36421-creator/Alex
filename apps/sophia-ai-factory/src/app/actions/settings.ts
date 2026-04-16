@@ -1,26 +1,38 @@
 'use server';
 
-import { createClient } from '@/lib/supabase/server';
+import { cookies } from 'next/headers';
+import { createAuthClient, createServerClient } from '@/lib/db/client';
 import { revalidatePath } from 'next/cache';
 import { encrypt } from '@/utils/encryption';
 import { UserProfileFormValues, userProfileFormSchema } from '@/lib/schemas/settings';
 import { UserSettings, EncryptedApiKeys } from '@/types/user';
-import { Database } from '@/lib/supabase/types';
 
-type ProfileRow = Database['public']['Tables']['user_profiles']['Row'];
+/**
+ * Helper: get authenticated user from JWT cookie (matches middleware auth pattern)
+ */
+async function getAuthenticatedUser() {
+  const cookieStore = await cookies();
+  const token = cookieStore.get('auth-token')?.value;
+  if (!token) return null;
+
+  const client = createAuthClient(token);
+  const { data: { user }, error } = await client.auth.getUser();
+  if (error || !user) return null;
+  return user;
+}
 
 /**
  * Fetch the current user's profile, including settings and masked API keys
  */
 export async function getUserProfile(): Promise<UserProfileFormValues> {
-  const supabase = await createClient();
-  const { data: { user }, error: authError } = await supabase.auth.getUser();
+  const user = await getAuthenticatedUser();
 
-  if (authError || !user) {
+  if (!user) {
     throw new Error('Unauthorized');
   }
 
-  const { data, error: profileError } = await supabase
+  const db = createServerClient();
+  const { data, error: profileError } = await db
     .from('user_profiles')
     .select('*')
     .eq('user_id', user.id)
@@ -29,7 +41,7 @@ export async function getUserProfile(): Promise<UserProfileFormValues> {
   if (profileError || !data) {
     // If profile doesn't exist yet (race condition with trigger), return default
     return {
-      fullName: user.user_metadata?.full_name || '',
+      fullName: user.full_name || '',
       email: user.email || '',
       settings: {
         theme: 'system',
@@ -42,7 +54,7 @@ export async function getUserProfile(): Promise<UserProfileFormValues> {
     };
   }
 
-  const profile = data as ProfileRow;
+  const profile = data as Record<string, unknown>;
 
   // Decrypt keys only to check existence/mask them (NEVER send full keys to client)
   const apiKeys = (profile.api_keys as unknown as EncryptedApiKeys) || {};
@@ -62,7 +74,7 @@ export async function getUserProfile(): Promise<UserProfileFormValues> {
     : 'system';
 
   return {
-    fullName: user.user_metadata?.full_name || '',
+    fullName: user.full_name || '',
     email: user.email || '',
     settings: {
       theme: theme,
@@ -93,19 +105,18 @@ export async function updateUserProfile(data: UserProfileFormValues) {
 
   const { settings, apiKeys, fullName } = result.data;
 
-  const supabase = await createClient();
-  const { data: { user }, error: authError } = await supabase.auth.getUser();
+  const user = await getAuthenticatedUser();
 
-  if (authError || !user) {
+  if (!user) {
     return { error: 'Unauthorized' };
   }
 
+  const db = createServerClient();
+
   try {
-    // 1. Update Auth Metadata (Full Name)
-    if (fullName !== user.user_metadata?.full_name) {
-      await supabase.auth.updateUser({
-        data: { full_name: fullName }
-      });
+    // 1. Update Full Name in users table (D1 doesn't have auth.updateUser)
+    if (fullName && fullName !== user.full_name) {
+      await db.from('users').update({ full_name: fullName }).eq('id', user.id);
     }
 
     // 2. Handle API Keys Encryption
@@ -113,7 +124,7 @@ export async function updateUserProfile(data: UserProfileFormValues) {
     // Empty string = user explicitly cleared the key.
 
     // First fetch existing keys to merge
-    const { data: currentData } = await supabase
+    const { data: currentData } = await db
       .from('user_profiles')
       .select('api_keys')
       .eq('user_id', user.id)
@@ -155,9 +166,8 @@ export async function updateUserProfile(data: UserProfileFormValues) {
     }
 
     // 3. Update Profile Table
-    const { error: updateError } = await supabase
+    const { error: updateError } = await db
       .from('user_profiles')
-      // @ts-expect-error - Known Supabase typing limitation with update on tables with Json columns
       .update({
         settings: settings,
         api_keys: newEncryptedKeys,

@@ -5,7 +5,17 @@ const IV_LENGTH = 16; // For AES, this is always 16
 function getEncryptionKey(): Buffer {
   const keyHex = process.env.API_ENCRYPTION_KEY;
   if (!keyHex) {
-    throw new Error('Encryption key not configured');
+    throw new Error(
+      'Encryption key not configured. Set API_ENCRYPTION_KEY as a 64-char hex string. ' +
+      'Generate one with: openssl rand -hex 32'
+    );
+  }
+  // Validate hex format and length (32 bytes = 64 hex chars for AES-256)
+  if (!/^[0-9a-fA-F]{64}$/.test(keyHex)) {
+    throw new Error(
+      `API_ENCRYPTION_KEY must be exactly 64 hex characters (32 bytes for AES-256). ` +
+      `Got ${keyHex.length} chars. Generate one with: openssl rand -hex 32`
+    );
   }
   return Buffer.from(keyHex, 'hex');
 }
