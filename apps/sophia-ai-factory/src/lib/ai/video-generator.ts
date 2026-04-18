@@ -24,8 +24,8 @@ export async function startVideoGeneration(input: GenerateVideoInput): Promise<s
   const script = rawScript as { scenes: Array<{ narration: string }> };
   const fullNarration = script.scenes.map(s => s.narration).join(' ');
 
-  const avatarId = 'default_avatar_001'; // Replace with a valid default ID
-  const voiceId = 'en-US-1'; // Replace with a valid default Voice ID
+  const avatarId = 'Anna_public_3_20240108'; // Valid HeyGen Public Avatar (Anna)
+  const voiceId = '7c9fb372f5ae41cd851abff0af3abf9f'; // Valid HeyGen Voice ID (English Female)
 
 
   return await videoService.createVideo({
