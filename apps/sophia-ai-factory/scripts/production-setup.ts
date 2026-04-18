@@ -94,6 +94,8 @@ async function setupEnv() {
     'OPENROUTER_API_KEY',
     'ELEVENLABS_API_KEY',
     'DID_API_KEY',
+    'INNGEST_EVENT_KEY',
+    'INNGEST_SIGNING_KEY',
   ]
 
   const missing = requiredKeys.filter((key) => !process.env[key])
