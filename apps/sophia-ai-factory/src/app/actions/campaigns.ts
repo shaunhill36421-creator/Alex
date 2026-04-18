@@ -114,21 +114,37 @@ export async function createCampaign(formData: FormData) {
     const campaignData = campaign as { id: string };
 
     // 2. Trigger Inngest Event
-    await inngest.send({
-      name: "campaign.created",
-      data: {
-        campaignId: campaignData.id,
-        userId,
-        topic: topic || title!,
-        audience: audience || "General",
-        tier
-      }
-    });
+    try {
+      await inngest.send({
+        name: "campaign.created",
+        data: {
+          campaignId: campaignData.id,
+          userId,
+          topic: topic || title!,
+          audience: audience || "General",
+          tier
+        }
+      });
+    } catch (inngestError) {
+      console.error("[Campaigns Action] Inngest send error:", inngestError);
+      
+      // Update the campaign to failed immediately so it doesn't get stuck in "Đang Chờ" (queued)
+      await db.from("campaigns").update({
+        status: "failed",
+        error_message: "Background processing service is not configured (Missing Inngest Event Key). Please contact the site administrator."
+      }).eq("id", campaignData.id);
+
+      return { 
+        success: false, 
+        message: "Video background task failed to start due to server configuration. Check server logs." 
+      };
+    }
 
     revalidatePath("/dashboard/campaigns");
     return { success: true, message: "Campaign created", campaignId: campaignData.id };
 
-  } catch {
+  } catch (error) {
+    console.error("[Campaigns Action] Unknown error:", error);
     return { success: false, message: "Internal server error" };
   }
 }
@@ -181,16 +197,26 @@ export async function retryCampaign(campaignId: string) {
     }
 
     // Trigger Inngest workflow
-    await inngest.send({
-      name: "campaign.created",
-      data: {
-        campaignId: c.id,
-        userId: c.user_id,
-        topic: c.topic || c.title,
-        audience: c.audience || "General Audience",
-        tier
-      }
-    });
+    try {
+      await inngest.send({
+        name: "campaign.created",
+        data: {
+          campaignId: c.id,
+          userId: c.user_id,
+          topic: c.topic || c.title,
+          audience: c.audience || "General Audience",
+          tier
+        }
+      });
+    } catch (inngestError) {
+      console.error("[Campaigns Action - Retry] Inngest send error:", inngestError);
+      // Mark as failed immediately
+      await db.from("campaigns").update({
+        status: "failed",
+        error_message: "Background processing service is not configured (Missing Inngest Event Key)."
+      }).eq("id", campaignId);
+      return { success: false, message: "Failed to restart background task due to server configuration." };
+    }
 
     revalidatePath("/dashboard/campaigns");
     return { success: true, message: "Campaign retry initiated" };
@@ -271,18 +297,27 @@ export async function resumeCampaign(campaignId: string) {
       return { success: false, message: "Failed to update campaign" };
     }
 
-    await inngest.send({
-      name: "campaign.created",
-      data: {
-        campaignId: c.id,
-        userId: c.user_id,
-        topic: c.topic || c.title,
-        audience: c.audience || "General Audience",
-        tier,
-        resume: true,
-        resumeFrom
-      }
-    });
+    try {
+      await inngest.send({
+        name: "campaign.created",
+        data: {
+          campaignId: c.id,
+          userId: c.user_id,
+          topic: c.topic || c.title,
+          audience: c.audience || "General Audience",
+          tier,
+          resume: true,
+          resumeFrom
+        }
+      });
+    } catch (inngestError) {
+      console.error("[Campaigns Action - Resume] Inngest send error:", inngestError);
+      await db.from("campaigns").update({
+        status: "failed",
+        error_message: "Background processing service is not configured (Missing Inngest Event Key)."
+      }).eq("id", campaignId);
+      return { success: false, message: "Failed to resume background task due to server configuration." };
+    }
 
     revalidatePath("/dashboard/campaigns");
     return { success: true, message: `Campaign resumed from ${resumeFrom} step` };
