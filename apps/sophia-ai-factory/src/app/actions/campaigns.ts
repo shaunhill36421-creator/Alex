@@ -1,11 +1,13 @@
 "use server";
 
+import { cookies } from 'next/headers';
 import { getD1Client } from "@/lib/db/client";
 import { inngest } from "@/lib/inngest/client";
 import { createCampaignSchema } from "@/lib/campaigns/validation";
 import { revalidatePath } from "next/cache";
 import { Tier } from "@/types";
 import { tierGuard } from "@/lib/tier-guard";
+import { verifyJwt } from "@/lib/db/auth-verify";
 
 /** Map DB subscription_tier string to app Tier enum */
 function mapDbTierToTier(dbTier: string | null | undefined): Tier {
@@ -13,6 +15,22 @@ function mapDbTierToTier(dbTier: string | null | undefined): Tier {
   if (dbTier === 'enterprise') return "ENTERPRISE";
   if (dbTier === 'master') return "MASTER";
   return "BASIC";
+}
+
+/**
+ * Helper: get authenticated user ID from JWT cookie
+ */
+async function getAuthUserId(): Promise<string | null> {
+  const cookieStore = await cookies();
+  const token = cookieStore.get('auth-token')?.value;
+  if (!token) return null;
+
+  try {
+    const payload = await verifyJwt(token);
+    return payload?.sub || null;
+  } catch {
+    return null;
+  }
 }
 
 export async function createCampaign(formData: FormData) {
@@ -33,20 +51,22 @@ export async function createCampaign(formData: FormData) {
   const { title, topic, audience } = validation.data;
   const platforms = rawData.platforms as string[];
 
-  // Get current user from D1 auth session
+  // Get current user from JWT cookie (production) or fallback (dev)
   const db = await getD1Client();
-
-  // For development: fallback to first user if no session
   let userId: string | undefined;
 
-  if (process.env.NODE_ENV === 'development' || process.env.NODE_ENV === 'test') {
+  // Try JWT auth first (production path)
+  const authUserId = await getAuthUserId();
+  if (authUserId) {
+    userId = authUserId;
+  } else if (process.env.NODE_ENV === 'development' || process.env.NODE_ENV === 'test') {
+    // Dev fallback: use first user
     const { data: firstUser } = await db.from('users').select('id').limit(1).single();
     userId = (firstUser as { id: string } | null)?.id;
-    if (!userId) {
-      return { success: false, message: "No authenticated user found. Please sign up/in." };
-    }
-  } else {
-    return { success: false, message: "Unauthorized" };
+  }
+
+  if (!userId) {
+    return { success: false, message: "No authenticated user found. Please sign in." };
   }
 
   // TIER CHECK: Multi-channel access
