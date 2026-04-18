@@ -173,13 +173,13 @@ export async function proxy(request: NextRequest) {
     process.env.IS_CONFIGURED === "true";
 
   // 1. Setup Wizard Redirection Logic — only redirect dashboard/admin, not public pages
+  const cleanPathForSetup = pathnameWithoutLocale(pathname);
   if (!isConfigured) {
-    const cleanedForSetup = pathnameWithoutLocale(pathname);
-    if (cleanedForSetup.startsWith("/dashboard") || cleanedForSetup.startsWith("/admin")) {
+    if (cleanPathForSetup.startsWith("/dashboard") || cleanPathForSetup.startsWith("/admin")) {
       return NextResponse.redirect(new URL("/setup-wizard", request.url));
     }
-  } else if (pathname.startsWith("/setup-wizard")) {
-    return NextResponse.redirect(new URL("/", request.url));
+  } else if (cleanPathForSetup.startsWith("/setup-wizard")) {
+    return NextResponse.redirect(new URL("/dashboard/api-keys", request.url));
   }
 
   // 2. Admin Logic (Basic Auth)
