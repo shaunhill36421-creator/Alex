@@ -114,9 +114,17 @@ export async function updateUserProfile(data: UserProfileFormValues) {
   const db = createServerClient();
 
   try {
-    // 1. Update Full Name in users table (D1 doesn't have auth.updateUser)
+    // 1. Update Full Name in users table AND sync with Supabase Auth
     if (fullName && fullName !== user.full_name) {
       await db.from('users').update({ full_name: fullName }).eq('id', user.id);
+
+      // Sync identity with Supabase Auth to avoid mismatch when using auth.getUser()
+      const cookieStore = await cookies();
+      const token = cookieStore.get('auth-token')?.value;
+      if (token) {
+        const authClient = createAuthClient(token);
+        await authClient.auth.updateUser({ data: { full_name: fullName } });
+      }
     }
 
     // 2. Handle API Keys Encryption
@@ -138,7 +146,7 @@ export async function updateUserProfile(data: UserProfileFormValues) {
     if (apiKeys.openai && apiKeys.openai !== '********') {
       newEncryptedKeys.openai = encrypt(apiKeys.openai);
     } else if (apiKeys.openai === '') {
-       if (apiKeys.openai === '') delete newEncryptedKeys.openai;
+      delete newEncryptedKeys.openai;
     }
 
     if (apiKeys.anthropic && apiKeys.anthropic !== '********') {

@@ -42,8 +42,15 @@ export function CreateProjectFormWithTemplates({ templates }: CreateProjectFormP
     setFieldErrors({});
   };
 
+  const isSubmittingRef = React.useRef(false);
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    // Guard against duplicate submissions (synchronous check before async state)
+    if (isSubmittingRef.current) return;
+    isSubmittingRef.current = true;
+
     setLoading(true);
     setError(null);
     setFieldErrors({});
@@ -68,6 +75,7 @@ export function CreateProjectFormWithTemplates({ templates }: CreateProjectFormP
       }
       setFieldErrors(errors);
       setLoading(false);
+      isSubmittingRef.current = false;
       return;
     }
 
@@ -95,6 +103,7 @@ export function CreateProjectFormWithTemplates({ templates }: CreateProjectFormP
       setError(t('create_failed'));
     } finally {
       setLoading(false);
+      isSubmittingRef.current = false;
     }
   };
 

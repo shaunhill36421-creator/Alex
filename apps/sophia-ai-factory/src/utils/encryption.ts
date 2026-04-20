@@ -41,24 +41,29 @@ export function encrypt(text: string): string {
  * Decrypts text using AES-256-GCM
  */
 export function decrypt(text: string): string {
-  const key = getEncryptionKey();
+  try {
+    const key = getEncryptionKey();
 
-  const parts = text.split(':');
-  if (parts.length !== 3) {
-    throw new Error('Invalid encrypted text format');
+    const parts = text.split(':');
+    if (parts.length !== 3) {
+      throw new Error('Invalid encrypted text format');
+    }
+
+    const iv = Buffer.from(parts[0], 'hex');
+    const authTag = Buffer.from(parts[1], 'hex');
+    const encryptedText = Buffer.from(parts[2], 'hex');
+
+    const decipher = crypto.createDecipheriv('aes-256-gcm', key, iv);
+    decipher.setAuthTag(authTag);
+
+    let decrypted = decipher.update(encryptedText);
+    decrypted = Buffer.concat([decrypted, decipher.final()]);
+
+    return decrypted.toString();
+  } catch (error) {
+    console.warn('[decrypt] Failed to decrypt value, returning empty string:', error instanceof Error ? error.message : error);
+    return '';
   }
-
-  const iv = Buffer.from(parts[0], 'hex');
-  const authTag = Buffer.from(parts[1], 'hex');
-  const encryptedText = Buffer.from(parts[2], 'hex');
-
-  const decipher = crypto.createDecipheriv('aes-256-gcm', key, iv);
-  decipher.setAuthTag(authTag);
-
-  let decrypted = decipher.update(encryptedText);
-  decrypted = Buffer.concat([decrypted, decipher.final()]);
-
-  return decrypted.toString();
 }
 
 /**
