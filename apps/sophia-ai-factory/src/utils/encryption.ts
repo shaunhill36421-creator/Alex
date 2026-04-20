@@ -5,7 +5,17 @@ const IV_LENGTH = 16; // For AES, this is always 16
 function getEncryptionKey(): Buffer {
   const keyHex = process.env.API_ENCRYPTION_KEY;
   if (!keyHex) {
-    throw new Error('Encryption key not configured');
+    throw new Error(
+      'Encryption key not configured. Set API_ENCRYPTION_KEY as a 64-char hex string. ' +
+      'Generate one with: openssl rand -hex 32'
+    );
+  }
+  // Validate hex format and length (32 bytes = 64 hex chars for AES-256)
+  if (!/^[0-9a-fA-F]{64}$/.test(keyHex)) {
+    throw new Error(
+      `API_ENCRYPTION_KEY must be exactly 64 hex characters (32 bytes for AES-256). ` +
+      `Got ${keyHex.length} chars. Generate one with: openssl rand -hex 32`
+    );
   }
   return Buffer.from(keyHex, 'hex');
 }
@@ -31,24 +41,29 @@ export function encrypt(text: string): string {
  * Decrypts text using AES-256-GCM
  */
 export function decrypt(text: string): string {
-  const key = getEncryptionKey();
+  try {
+    const key = getEncryptionKey();
 
-  const parts = text.split(':');
-  if (parts.length !== 3) {
-    throw new Error('Invalid encrypted text format');
+    const parts = text.split(':');
+    if (parts.length !== 3) {
+      throw new Error('Invalid encrypted text format');
+    }
+
+    const iv = Buffer.from(parts[0], 'hex');
+    const authTag = Buffer.from(parts[1], 'hex');
+    const encryptedText = Buffer.from(parts[2], 'hex');
+
+    const decipher = crypto.createDecipheriv('aes-256-gcm', key, iv);
+    decipher.setAuthTag(authTag);
+
+    let decrypted = decipher.update(encryptedText);
+    decrypted = Buffer.concat([decrypted, decipher.final()]);
+
+    return decrypted.toString();
+  } catch (error) {
+    console.warn('[decrypt] Failed to decrypt value, returning empty string:', error instanceof Error ? error.message : error);
+    return '';
   }
-
-  const iv = Buffer.from(parts[0], 'hex');
-  const authTag = Buffer.from(parts[1], 'hex');
-  const encryptedText = Buffer.from(parts[2], 'hex');
-
-  const decipher = crypto.createDecipheriv('aes-256-gcm', key, iv);
-  decipher.setAuthTag(authTag);
-
-  let decrypted = decipher.update(encryptedText);
-  decrypted = Buffer.concat([decrypted, decipher.final()]);
-
-  return decrypted.toString();
 }
 
 /**
